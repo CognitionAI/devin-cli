@@ -150,7 +150,7 @@ def build_platform_package(version: str, npm_os: str, cpu: str, entry: dict, out
         raise ValueError(f"Archive for {npm_os}-{cpu} has no {binary.relative_to(pkg_dir)}")
     binary.chmod(0o755)
 
-    (pkg_dir / "distribution").write_text(DISTRIBUTION_MARKER)
+    (pkg_dir / "distribution").write_text(DISTRIBUTION_MARKER, encoding="utf-8")
     package_json = {
         "name": PACKAGE_NAME,
         "version": f"{version}-{npm_os}-{cpu}",
@@ -158,7 +158,7 @@ def build_platform_package(version: str, npm_os: str, cpu: str, entry: dict, out
         "os": [npm_os],
         "cpu": [cpu],
     }
-    (pkg_dir / "package.json").write_text(json.dumps(package_json, indent=2) + "\n")
+    (pkg_dir / "package.json").write_text(json.dumps(package_json, indent=2) + "\n", encoding="utf-8")
     return pkg_dir
 
 
@@ -181,7 +181,7 @@ def build_launcher_package(version: str, out: Path) -> Path:
             for npm_os, cpu in PLATFORMS.values()
         },
     }
-    (pkg_dir / "package.json").write_text(json.dumps(package_json, indent=2) + "\n")
+    (pkg_dir / "package.json").write_text(json.dumps(package_json, indent=2) + "\n", encoding="utf-8")
     return pkg_dir
 
 
