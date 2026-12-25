@@ -41,6 +41,8 @@ def fetch_manifest(url: str) -> dict:
 
 def get_version(manifest: dict) -> str:
     """Extract and validate the version from the manifest."""
+    if not isinstance(manifest, dict):
+        raise ValueError(f"Manifest must be a JSON object, got {type(manifest).__name__}")
     version = manifest.get("version")
     if not isinstance(version, str) or not re.fullmatch(r"[0-9A-Za-z][0-9A-Za-z.+-]*", version):
         raise ValueError(f"Manifest has an invalid version: {version!r}")
@@ -64,6 +66,8 @@ def release_exists(tag: str) -> bool:
         ["gh", "release", "view", tag],
         capture_output=True,
         text=True,
+        encoding="utf-8",
+        errors="replace",
     )
     return result.returncode == 0
 
